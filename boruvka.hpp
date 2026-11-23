@@ -1,68 +1,36 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 #include "unionfind.hpp"
+// f(k, comp) : comp[v] は頂点 v の連結成分番号 (0..k-1)
+//   near[c] = {w, d} (成分 c から出る最小の辺の重み w と行き先の成分 d, 無ければ d < 0)
+//   を k 要素並べた vector<pair<T, int>> を返す
+// 戻り値 : 最小全域森の辺の重み (非連結なら n - 1 本未満)
 template <class T, class F>
-vector<tuple<int, int, T>> boruvka(int n, F f) {
-    vector<tuple<int, int, T>> es;
-    UnionFind uf(n);
-    vector<int> comp(n), id(n);
+vector<T> boruvka(int n, F f) {
+    vector<T> es;
+    vector<int> comp(n);
+    iota(comp.begin(), comp.end(), 0);
     int k = n;
     while (k > 1) {
-        fill(id.begin(), id.end(), -1);
-        int cnt = 0;
-        for (int v = 0; v < n; v++) {
-            int r = uf.find(v);
-            if (id[r] < 0) id[r] = cnt++;
-            comp[v] = id[r];
-        }
-        const vector<int>& ccomp = comp;
-        auto near = f(k, ccomp);
-        vector<int> best(k, -1);
-        for (int u = 0; u < n; u++) {
-            if (near[u].second < 0) continue;
-            assert(comp[u] != comp[near[u].second]);
-            int& b = best[comp[u]];
-            if (b < 0 || near[u].first < near[b].first) b = u;
-        }
+        auto near = f(k, as_const(comp));
+        UnionFind uf(k);
         int nk = k;
-        for (int u : best) {
-            if (u < 0) continue;
-            auto [w, v] = near[u];
-            if (uf.unite(u, v)) {
-                es.emplace_back(u, v, w);
-                nk--;
-            }
+        for (int c = 0; c < k; c++) {
+            auto [w, d] = near[c];
+            if (d < 0) continue;
+            assert(c != d);
+            if (uf.unite(c, d)) es.push_back(w), nk--;
         }
         if (k == nk) break;
+        vector<int> id(k, -1);
+        int cnt = 0;
+        for (int& c : comp) {
+            int r = uf.find(c);
+            if (id[r] < 0) id[r] = cnt++;
+            c = id[r];
+        }
         k = nk;
     }
     return es;
-}
-inline bool chmin(auto& a, const auto& b) { return a > b ? a = b, 1 : 0; }
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int n, m;
-    cin >> n >> m;
-    using ll = long long;
-    vector<tuple<int, int, pair<ll, int>>> es(m);
-    for (int i = 0; i < m; i++) {
-        int u, v, w;
-        cin >> u >> v >> w;
-        es[i] = {u, v, {w, i}};
-    }
-    using T = pair<ll, int>;
-    auto res = boruvka<T>(n, [&](int, auto& comp) {
-        vector<pair<T, int>> near(n, {{LLONG_MAX, -1}, -1});
-        for (auto [u, v, w] : es) {
-            if (comp[u] == comp[v]) continue;
-            chmin(near[u], pair{w, v});
-            chmin(near[v], pair{w, u});
-        }
-        return near;
-    });
-    ll cost = 0;
-    for (auto [u, v, w] : res) cost += w.first;
-    cout << cost << endl;
-    for (auto [u, v, w] : res) cout << w.second << " ";
-    cout << endl;
 }

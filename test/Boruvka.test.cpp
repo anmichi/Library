@@ -13,18 +13,19 @@ int main() {
         es[i] = {u, v, {w, i}};
     }
     using T = pair<ll, int>;
-    auto res = boruvka<T>(n, [&](int, auto& comp) {
-        vector<pair<T, int>> near(n, {{LLONG_MAX, -1}, -1});
+    auto res = boruvka<T>(n, [&](int k, const vector<int>& comp) {
+        vector<pair<T, int>> near(k, {{LLONG_MAX, -1}, -1});
         for (auto [u, v, w] : es) {
-            if (comp[u] == comp[v]) continue;
-            chmin(near[u], pair{w, v});
-            chmin(near[v], pair{w, u});
+            int cu = comp[u], cv = comp[v];
+            if (cu == cv) continue;
+            chmin(near[cu], pair{w, cv});
+            chmin(near[cv], pair{w, cu});
         }
         return near;
     });
     ll cost = 0;
-    for (auto [u, v, w] : res) cost += w.first;
+    for (auto [w, i] : res) cost += w;
     cout << cost << endl;
-    for (auto [u, v, w] : res) cout << w.second << " ";
+    for (auto [w, i] : res) cout << i << " ";
     cout << endl;
 }

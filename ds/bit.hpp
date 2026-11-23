@@ -11,7 +11,7 @@ struct BIT {
     }
     //[0,r)
     T sum(int r) {
-        T s = 0;
+        T s{};
         while (r) s += a[r], r -= r & -r;
         return s;
     }
