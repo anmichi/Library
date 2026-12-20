@@ -1,4 +1,6 @@
+#pragma once
 #include <bits/stdc++.h>
+
 #include "ds/sparsetable.hpp"
 using namespace std;
 pair<int, int> lcatree_op(pair<int, int> a, pair<int, int> b) { return min(a, b); }
@@ -6,8 +8,8 @@ struct lca_tree {
     int n, size;
     vector<int> in, ord, depth;
     disjointsparsetable<pair<int, int>, lcatree_op> st;
-    lca_tree(vector<vector<int>> g, int root = 0)
-        : n((int)g.size()), size(log2(n) + 2), in(n), depth(n, n) {
+    lca_tree() = default;
+    lca_tree(vector<vector<int>> g, int root = 0) : n((int)g.size()), size(log2(n) + 2), in(n), depth(n, n) {
         depth[root] = 0;
         function<void(int, int)> dfs = [&](int v, int p) {
             in[v] = (int)ord.size();

@@ -1,3 +1,4 @@
+#pragma once
 #include "taylorshift.hpp"
 template <typename mint>
 FormalPowerSeries<mint> stirling_first(int n, Binomial<mint>& bin) {

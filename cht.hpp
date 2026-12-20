@@ -1,3 +1,4 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -9,13 +10,15 @@ struct CHT {
         T y(T x) { return a * x + b; }
     };
     deque<Line> q;
-    bool noneed(Line a, Line b, Line c) {
-        return (b.b - c.b) * (b.a - a.a) <= (a.b - b.b) * (c.a - b.a);
-    }
+    bool noneed(Line a, Line b, Line c) { return __int128_t(b.b - c.b) * (b.a - a.a) <= __int128_t(a.b - b.b) * (c.a - b.a); }
     // 傾き: 単調減少 xor isMax
     // 逆のとき: a,x -1倍する
     void add(T a, T b) {
         if (isMax) a = -a, b = -b;
+        if (!q.empty() && q.back().a == a) {
+            if (q.back().b <= b) return;
+            q.pop_back();
+        }
         Line l = {a, b};
         while (q.size() > 1 && noneed(q[q.size() - 2], q[q.size() - 1], l)) {
             q.pop_back();

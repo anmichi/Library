@@ -1,6 +1,14 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
+
+template <class T>
+concept FastModint = requires(const T& t) {
+    { t.val() } -> convertible_to<int>;
+    T::raw(0);
+    typename integral_constant<int, T::mod()>;
+} && (T::mod() <= (1 << 30));
 
 template <class T, int N = 0>
 struct Matrix {
@@ -71,10 +79,26 @@ struct Matrix {
     Matrix& operator*=(const Matrix& a) {
         int n = m.size();
         Matrix res(n);
-        for (int i = 0; i < n; i++) {
-            for (int k = 0; k < n; k++) {
-                for (int j = 0; j < n; j++) {
-                    res[i][j] += m[i][k] * a[k][j];
+        if constexpr (FastModint<T>) {
+            constexpr unsigned long long MOD = T::mod();
+            vector<unsigned long long> acc(n);
+            for (int i = 0; i < n; i++) {
+                fill(acc.begin(), acc.end(), 0);
+                for (int k = 0; k < n; k++) {
+                    unsigned long long x = m[i][k].val();
+                    const auto& row = a[k];
+                    for (int j = 0; j < n; j++) acc[j] += x * (unsigned)row[j].val();
+                    if ((k & 15) == 15)
+                        for (int j = 0; j < n; j++) acc[j] %= MOD;
+                }
+                for (int j = 0; j < n; j++) res[i][j] = T::raw(acc[j] % MOD);
+            }
+        } else {
+            for (int i = 0; i < n; i++) {
+                for (int k = 0; k < n; k++) {
+                    for (int j = 0; j < n; j++) {
+                        res[i][j] += m[i][k] * a[k][j];
+                    }
                 }
             }
         }

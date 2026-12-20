@@ -1,3 +1,4 @@
+#pragma once
 #include <vector>
 using namespace std;
 template <class S, S (*op)(S, S), S (*e)(), class F, S (*mapping)(F, S), F (*composition)(F, F), F (*id)()>

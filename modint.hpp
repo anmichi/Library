@@ -1,3 +1,4 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 template <int modulo>
@@ -5,7 +6,10 @@ struct modint {
     static_assert(1 <= modulo && modulo <= (1 << 30));
     int x;
     constexpr modint() : x(0) {}
-    constexpr modint(int64_t y) : x(y >= 0 ? y % modulo : (modulo - (-y) % modulo) % modulo) {}
+    template <integral T>
+    constexpr modint(T y) : x(int(y % modulo)) {
+        if (x < 0) x += modulo;
+    }
     static constexpr modint raw(int v) {
         modint r;
         r.x = v;
@@ -52,7 +56,6 @@ struct modint {
     constexpr modint operator*(const modint& p) const { return modint(*this) *= p; }
     constexpr modint operator/(const modint& p) const { return modint(*this) /= p; }
     constexpr bool operator==(const modint& p) const { return x == p.x; }
-    constexpr bool operator!=(const modint& p) const { return x != p.x; }
     constexpr modint inv() const {
         int a = x, b = modulo, u = 1, v = 0, t;
         while (b > 0) {
@@ -80,5 +83,6 @@ struct modint {
         a = modint<modulo>(t);
         return (is);
     }
+    constexpr int val() const { return x; }
     static constexpr int mod() { return modulo; }
 };

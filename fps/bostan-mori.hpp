@@ -1,9 +1,12 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 #include "convolution.hpp"
 template <class mint>
-mint Bostan_Mori(vector<mint> p, vector<mint> q, ll k) {
+mint Bostan_Mori(vector<mint> p, vector<mint> q, long long k) {
     while (k > 0) {
+        if ((long long)p.size() > k + 1) p.resize(k + 1);
+        if ((long long)q.size() > k + 1) q.resize(k + 1);
         auto nq = q;
         for (int i = 1; i < (int)nq.size(); i += 2) nq[i] = -nq[i];
         auto s = convolution_auto(p, nq), r = convolution_auto(q, nq);
@@ -21,5 +24,5 @@ mint Bostan_Mori(vector<mint> p, vector<mint> q, ll k) {
         swap(b, q);
         k >>= 1;
     }
-    return p[0] / q[0];
+    return p.empty() ? 0 : p[0] / q[0];
 }

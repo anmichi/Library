@@ -1,21 +1,9 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
-using ll = long long;
-constexpr int INF = 1001001001;
-constexpr ll llINF = 3000000000000000010;
-#define rep(i, n) for (int i = 0; i < n; i++)
-#define all(v) (v).begin(), (v).end()
-template <class T, class U>
-inline bool chmax(T& a, U b) {
-    return (a < b ? a = b, 1 : 0);
-}
-template <class T, class U>
-inline bool chmin(T& a, U b) {
-    return (a > b ? a = b, 1 : 0);
-}
 #include "polynomial-interpolation-iota.hpp"
 template <class mint>
-mint sum_of_exponential_times_polynomial(mint r, int d, ll n = -1) {
+mint sum_of_exponential_times_polynomial(mint r, int d, long long n = -1) {
     // n = -1 : n = infinity
     if (r == 0) {
         if (n == 0)

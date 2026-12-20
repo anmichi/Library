@@ -32,7 +32,8 @@ vector<int> BFS(Graph<T>& g, int s = 0) {  // 01
         auto v = que.front();
         que.pop_front();
         for (auto e : g[v]) {
-            if (chmin(dp[e.to], dp[v] + e.cost)) {
+            if (dp[e.to] > dp[v] + e.cost) {
+                dp[e.to] = dp[v] + e.cost;
                 if (e.cost == 0)
                     que.push_front(e.to);
                 else

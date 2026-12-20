@@ -1,3 +1,4 @@
+#pragma once
 #include <bits/stdc++.h>
 using namespace std;
 template <class T>
@@ -18,8 +19,9 @@ struct BIT {
     T sum(int l, int r) { return sum(r) - sum(l); }
     // minimize i s.t. sum(i) >= w
     int lower_bound(T w) {
+        if (w <= T{}) return 0;
         int x = 0, N = a.size() - 1;
-        for (int k = 1 << __lg(N); k; k >>= 1) {
+        for (int k = bit_floor((unsigned)N); k; k >>= 1) {
             if (x + k <= N && a[x + k] < w) {
                 w -= a[x + k];
                 x += k;
