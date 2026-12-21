@@ -1,7 +1,6 @@
 // competitive-verifier: PROBLEM https://onlinejudge.u-aizu.ac.jp/problems/0439
 #include "tree/auxiliary_tree.hpp"
 
-#define rep(i, n) for (int i = 0; i < n; i++)
 template <class T, class U>
 inline bool chmin(T& a, U b) {
     if (a > b) {
@@ -17,12 +16,12 @@ int main() {
     int n;
     cin >> n;
     vector<int> a(n);
-    rep(i, n) {
+    for (int i = 0; i < n; i++) {
         cin >> a[i];
         a[i]--;
     }
     vector<vector<int>> g(n);
-    rep(i, n - 1) {
+    for (int i = 0; i < n - 1; i++) {
         int u, v;
         cin >> u >> v;
         u--, v--;
@@ -31,10 +30,10 @@ int main() {
     }
     auxiliary_tree aux_tree(g);
     vector<vector<int>> vec(n);
-    rep(i, n) vec[a[i]].push_back(i);
+    for (int i = 0; i < n; i++) vec[a[i]].push_back(i);
     vector<int> dist(n), idx(n);
     vector<int> ans(n, 1000000000);
-    rep(color, n) {
+    for (int color = 0; color < n; color++) {
         if (vec[color].empty()) continue;
         auto [root, vs] = aux_tree.query(vec[color]);
         using P = pair<int, int>;
@@ -62,5 +61,5 @@ int main() {
         }
         aux_tree.clear(vs);
     }
-    rep(i, n) cout << ans[i] << endl;
+    for (int i = 0; i < n; i++) cout << ans[i] << endl;
 }

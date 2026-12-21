@@ -2,15 +2,16 @@
 #include "tree/centroid_decomposition.hpp"
 #include "atcoder/fenwicktree"
 using ll = long long;
-#define rep(i, n) for (int i = 0; i < n; i++)
 #define all(v) v.begin(), v.end()
-void solve() {
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     vector<ll> a(n);
-    rep(i, n) cin >> a[i];
+    for (int i = 0; i < n; i++) cin >> a[i];
     vector<vector<int>> g(n);
-    rep(i, n - 1) {
+    for (int i = 0; i < n - 1; i++) {
         int a, b;
         cin >> a >> b;
         g[a].push_back(b);
@@ -20,11 +21,11 @@ void solve() {
     vector<atcoder::fenwick_tree<ll>> bit(n);
     vector<atcoder::fenwick_tree<ll>> sub(n);
     vector<vector<int>> dep(n);  // from each centroid
-    rep(i, n) dep[i].resize(cd.level[i] + 1);
+    for (int i = 0; i < n; i++) dep[i].resize(cd.level[i] + 1);
     for (int c = 0; c < n; c++) {
         auto [vs, par] = cd.get_component(c);
         int lv = cd.level[c];
-        rep(i, vs.size()) {
+        for (int i = 0; i < (int)vs.size(); i++) {
             if (par[i] != -1) dep[vs[i]][lv] = dep[vs[par[i]]][lv] + 1;
         }
     }
@@ -74,12 +75,4 @@ void solve() {
             cout << ans << '\n';
         }
     }
-}
-int main() {
-    cin.tie(0);
-    ios::sync_with_stdio(false);
-    /*int t;
-    cin >> t;
-    while (t--)*/
-    solve();
 }

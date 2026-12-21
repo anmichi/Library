@@ -1,7 +1,9 @@
 // competitive-verifier: PROBLEM https://yukicoder.me/problems/no/703
 #include "cht.hpp"
 using ll = long long;
-void solve() {
+int main() {
+    cin.tie(0);
+    ios::sync_with_stdio(false);
     int n;
     cin >> n;
     vector<ll> a(n), x(n), y(n);
@@ -17,9 +19,4 @@ void solve() {
         dp[i + 1] = a[i] * a[i] + cht.query_arbitary(a[i]);
     }
     cout << dp[n] << endl;
-}
-int main() {
-    cin.tie(0);
-    ios::sync_with_stdio(false);
-    solve();
 }

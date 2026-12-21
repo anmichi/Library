@@ -6,7 +6,8 @@ using S = pair<ll, ll>;
 const ll mod = 998244353;
 S op(S a, S b) { return S{a.first * b.first % mod, (a.second * b.first + b.second) % mod}; }
 S e() { return S{1, 0}; }
-void solve() {
+int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     dynamic_segtree<S, op, e, false> seg(0, n);
@@ -24,10 +25,4 @@ void solve() {
             cout << (b * x + c) % mod << "\n";
         }
     }
-}
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int t = 1;
-    // cin >> t;
-    while (t--) solve();
 }

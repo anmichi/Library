@@ -1,6 +1,7 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/point_add_rectangle_sum
 #include "ds/WaveletMatrixBIT.hpp"
-void solve() {
+int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     vector<tuple<int, int, int>> ps(n);
@@ -40,10 +41,4 @@ void solve() {
             cout << wm.rect_sum(l, r, d, u) << "\n";
         }
     }
-}
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int t = 1;
-    // cin >> t;
-    while (t--) solve();
 }

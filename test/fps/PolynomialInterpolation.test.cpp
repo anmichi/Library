@@ -1,7 +1,8 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/polynomial_interpolation
 #include "fps/polynomial-interpolation.hpp"
 using mint = atcoder::modint998244353;
-void solve() {
+int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n;
     cin >> n;
     vector<mint> x(n), y(n);
@@ -18,10 +19,4 @@ void solve() {
     vector<mint> ans = Interpolation(x, y);
     for (auto& x : ans) cout << x.val() << " ";
     cout << endl;
-}
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int t = 1;
-    // cin >> t;
-    while (t--) solve();
 }

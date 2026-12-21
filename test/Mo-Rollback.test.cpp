@@ -1,20 +1,19 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/static_range_mode_query
 #include "mo_rollback.hpp"
 #define all(v) (v).begin(), (v).end()
-#define rep(i, n) for (int i = 0; i < n; i++)
 int main() {
     cin.tie(0);
     ios::sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     vector<int> a(n);
-    rep(i, n) cin >> a[i];
+    for (int i = 0; i < n; i++) cin >> a[i];
     auto xx = a;
     sort(all(xx));
     xx.erase(unique(all(xx)), xx.end());
-    rep(i, n) a[i] = lower_bound(all(xx), a[i]) - xx.begin();
+    for (int i = 0; i < n; i++) a[i] = lower_bound(all(xx), a[i]) - xx.begin();
     MoRollback mo(n);
-    rep(i, q) {
+    for (int i = 0; i < q; i++) {
         int l, r;
         cin >> l >> r;
         mo.add(l, r);
@@ -48,5 +47,5 @@ int main() {
     };
     auto answer = [&](int i) { ans[i] = res; };
     mo.build(add, snapshot, rollback, clear, answer);
-    rep(i, q) cout << xx[ans[i].second] << " " << ans[i].first << "\n";
+    for (int i = 0; i < q; i++) cout << xx[ans[i].second] << " " << ans[i].first << "\n";
 }

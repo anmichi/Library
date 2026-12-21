@@ -43,19 +43,38 @@ struct FormalPowerSeries : vector<mint> {
         for (int i = 0; i < (int)this->size(); i++) (*this)[i] *= v;
         return *this;
     }
-    FPS& operator/=(const FPS& r) {
-        if (this->size() < r.size()) {
-            this->clear();
-            return *this;
+   private:
+    FPS& div_mod(const FPS& r, bool remainder) {
+        assert(!r.empty() && r.back() != mint(0));
+        int d = (int)r.size() - 1;
+        int n = (int)this->size() - d;
+        if (n <= 0) {
+            if (!remainder) this->clear();
+        } else if (d <= 64) {
+            mint inv = r.back() == mint(1) ? mint(1) : r.back().inv();
+            for (int i = n - 1; i >= 0; i--) {
+                mint q = (*this)[i + d] * inv;
+                for (int j = 0; j < d; j++) (*this)[i + j] -= q * r[j];
+                (*this)[i + d] = q;
+            }
+            if (remainder)
+                this->resize(d);
+            else
+                this->erase(this->begin(), this->begin() + d);
+        } else {
+            FPS q = (rev().pre(n) * r.rev().inv(n)).pre(n).rev();
+            if (remainder)
+                *this -= q * r;
+            else
+                *this = std::move(q);
         }
-        int n = this->size() - r.size() + 1;
-        return *this = (rev().pre(n) * r.rev().inv(n)).pre(n).rev();
-    }
-    FPS& operator%=(const FPS& r) {
-        *this -= *this / r * r;
-        shrink();
+        if (remainder) shrink();
         return *this;
     }
+
+   public:
+    FPS& operator/=(const FPS& r) { return div_mod(r, false); }
+    FPS& operator%=(const FPS& r) { return div_mod(r, true); }
     FPS operator+(const FPS& r) const { return FPS(*this) += r; }
     FPS operator+(const mint& v) const { return FPS(*this) += v; }
     FPS operator-(const FPS& r) const { return FPS(*this) -= r; }
@@ -106,36 +125,42 @@ struct FormalPowerSeries : vector<mint> {
         return ret;
     }
     FPS inv(int deg = -1) const {
-        assert(((*this)[0]) != mint(0));
-        const int n = this->size();
-        if (deg == -1) deg = n;
+        if (deg == -1) deg = this->size();
+        if (deg == 0) return {};
+        assert(!this->empty() && (*this)[0] != mint(0));
         FPS ret({mint(1) / (*this)[0]});
         for (int i = 1; i < deg; i <<= 1) {
             ret = (ret + ret - ret * ret * pre(i << 1)).pre(i << 1);
         }
-        return ret.pre(deg);
+        ret.resize(deg);
+        return ret;
     }
     FPS log(int deg = -1) {
-        assert((*this)[0] == mint(1));
         if (deg == -1) deg = this->size();
-        return (this->diff() * this->inv(deg)).pre(deg - 1).integral();
+        if (deg == 0) return {};
+        assert(!this->empty() && (*this)[0] == mint(1));
+        FPS ret = this->diff() * this->inv(deg);
+        ret.resize(deg - 1);
+        return ret.integral();
     }
     FPS exp(int deg = -1) const {
-        assert((*this)[0] == mint(0));
-        const int n = this->size();
-        if (deg == -1) deg = n;
+        if (deg == -1) deg = this->size();
+        if (deg == 0) return {};
+        assert(this->empty() || (*this)[0] == mint(0));
         FPS ret({mint(1)});
         for (int i = 1; i < deg; i <<= 1) {
             ret = (ret * (pre(i << 1) + mint(1) - ret.log(i << 1))).pre(i << 1);
         }
-        return ret.pre(deg);
+        ret.resize(deg);
+        return ret;
     }
     FPS pow(int64_t k, int deg = -1) const {
         const int n = this->size();
         if (deg == -1) deg = n;
+        if (deg == 0) return {};
         if (k == 0) {
             FPS ret(deg);
-            if (deg) ret[0] = 1;
+            ret[0] = 1;
             return ret;
         }
         for (int i = 0; i < n; i++) {
@@ -143,8 +168,8 @@ struct FormalPowerSeries : vector<mint> {
                 mint rev = mint(1) / (*this)[i];
                 FPS ret = (((*this * rev) >> i).log(deg) * k).exp(deg);
                 ret *= (*this)[i].pow(k);
-                ret = (ret << (i * k)).pre(deg);
-                if ((int)ret.size() < deg) ret.resize(deg, mint(0));
+                ret.insert(ret.begin(), i * k, mint(0));
+                ret.resize(deg);
                 return ret;
             }
             if (__int128_t(i + 1) * k >= deg) return FPS(deg, mint(0));

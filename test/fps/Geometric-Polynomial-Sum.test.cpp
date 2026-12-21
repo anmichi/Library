@@ -4,7 +4,7 @@
 int main() {
     cin.tie(nullptr)->sync_with_stdio(false);
     int r, d;
-    ll n;
+    long long n;
     cin >> r >> d >> n;
     cout << sum_of_exponential_times_polynomial(modint<998244353>(r), d, n) << endl;
 }

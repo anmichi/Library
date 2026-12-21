@@ -3,7 +3,8 @@
 
 int op(int a, int b) { return a + b; }
 int e() { return 0; }
-void solve() {
+int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     dynamic_segtree<int, op, e, true> seg(0, 1e9 + 1);
@@ -26,10 +27,4 @@ void solve() {
         }
         cout << ok << "\n";
     }
-}
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int t = 1;
-    // cin >> t;
-    while (t--) solve();
 }

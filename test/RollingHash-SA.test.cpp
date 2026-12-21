@@ -1,4 +1,4 @@
-// competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/zalgorithm
+// competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/suffixarray
 #include "rolling_hash.hpp"
 int main() {
     cin.tie(0)->sync_with_stdio(false);

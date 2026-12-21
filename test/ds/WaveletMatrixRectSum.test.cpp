@@ -1,6 +1,7 @@
 // competitive-verifier: PROBLEM https://judge.yosupo.jp/problem/rectangle_sum
 #include "ds/WaveletMatrixRectSum.hpp"
-void solve() {
+int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     vector<int> xs;
@@ -24,10 +25,4 @@ void solve() {
         r = lower_bound(xs.begin(), xs.end(), r) - xs.begin();
         cout << wm.rect_sum(l, r, d, u) << "\n";
     }
-}
-int main() {
-    cin.tie(nullptr)->sync_with_stdio(false);
-    int t = 1;
-    // cin >> t;
-    while (t--) solve();
 }

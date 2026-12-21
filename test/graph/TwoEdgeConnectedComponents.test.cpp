@@ -6,7 +6,7 @@ int main() {
     int n, m;
     cin >> n >> m;
     vector<vector<int>> g(n);
-    rep(i, m) {
+    for (int i = 0; i < m; i++) {
         int u, v;
         cin >> u >> v;
         g[u].push_back(v);
