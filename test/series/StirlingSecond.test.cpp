@@ -10,5 +10,5 @@ int main() {
     Binomial<mint> bin(n);
     auto f = stirling_second(n, bin);
     for (auto x : f) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

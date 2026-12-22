@@ -165,11 +165,12 @@ struct FormalPowerSeries : vector<mint> {
         }
         for (int i = 0; i < n; i++) {
             if ((*this)[i] != mint(0)) {
-                mint rev = mint(1) / (*this)[i];
-                FPS ret = (((*this * rev) >> i).log(deg) * k).exp(deg);
+                int shift = i * k, m = deg - shift;
+                FPS g(this->begin() + i, this->begin() + i + min(m, n - i));
+                g *= mint(1) / (*this)[i];
+                FPS ret = (g.log(m) * k).exp(m);
                 ret *= (*this)[i].pow(k);
-                ret.insert(ret.begin(), i * k, mint(0));
-                ret.resize(deg);
+                ret.insert(ret.begin(), shift, mint(0));
                 return ret;
             }
             if (__int128_t(i + 1) * k >= deg) return FPS(deg, mint(0));

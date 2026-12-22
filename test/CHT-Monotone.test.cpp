@@ -18,5 +18,5 @@ int main() {
         cht.add(-2 * x[i], dp[i] + x[i] * x[i] + y[i] * y[i]);
         dp[i + 1] = a[i] * a[i] + cht.query(a[i]);
     }
-    cout << dp[n] << endl;
+    cout << dp[n] << '\n';
 }

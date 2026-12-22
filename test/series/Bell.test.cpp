@@ -8,5 +8,5 @@ int main() {
     cin >> n;
     Binomial<mint> bin(n);
     for (auto x : bell(n, bin)) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

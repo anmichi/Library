@@ -154,27 +154,22 @@ struct Matrix {
         Matrix ret = identity(n);
         Matrix A(*this);
         for (int i = 0; i < n; i++) {
-            int pivot = -1;
-            for (int j = i; j < n; j++) {
-                if (A[j][i] != 0) pivot = j;
-            }
-            if (pivot == -1) return nullopt;
+            int pivot = i;
+            while (pivot < n && A[pivot][i] == 0) pivot++;
+            if (pivot == n) return nullopt;
             if (i != pivot) {
                 swap(ret[i], ret[pivot]);
                 swap(A[i], A[pivot]);
             }
             T tmp = T(1) / A[i][i];
-            for (int j = 0; j < n; j++) {
-                A[i][j] *= tmp;
-                ret[i][j] *= tmp;
-            }
+            for (int j = i + 1; j < n; j++) A[i][j] *= tmp;
+            for (int j = 0; j < n; j++) ret[i][j] *= tmp;
             for (int j = 0; j < n; j++) {
                 if (j == i) continue;
                 T a = A[j][i];
-                for (int k = 0; k < n; k++) {
-                    A[j][k] -= A[i][k] * a;
-                    ret[j][k] -= ret[i][k] * a;
-                }
+                if (a == 0) continue;
+                for (int k = i + 1; k < n; k++) A[j][k] -= A[i][k] * a;
+                for (int k = 0; k < n; k++) ret[j][k] -= ret[i][k] * a;
             }
         }
         return ret;
@@ -184,11 +179,9 @@ struct Matrix {
         if (n == 0) return {1};
         Matrix A(*this);
         for (int i = 1; i < n; i++) {
-            int pivot = -1;
-            for (int j = i; j < n; j++) {
-                if (A[j][i - 1] != 0) pivot = j;
-            }
-            if (pivot == -1) continue;
+            int pivot = i;
+            while (pivot < n && A[pivot][i - 1] == 0) pivot++;
+            if (pivot == n) continue;
             if (i != pivot) {
                 swap(A[i], A[pivot]);
                 for (int j = 0; j < n; j++) swap(A[j][i], A[j][pivot]);
@@ -217,7 +210,8 @@ struct Matrix {
             T p = 1;
             for (int k = i + 1; k < n; k++) {
                 p *= A[k][k - 1];
-                for (int j = 0; j <= i; j++) dp[k + 1][j] -= dp[i][j] * p * A[i][k];
+                T v = p * A[i][k];
+                for (int j = 0; j <= i; j++) dp[k + 1][j] -= dp[i][j] * v;
             }
         }
         return dp[n];

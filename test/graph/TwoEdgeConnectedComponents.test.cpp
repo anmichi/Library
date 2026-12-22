@@ -14,7 +14,7 @@ int main() {
     }
     TwoEdgeConnectedComponents G(g);
     auto components = G.components();
-    cout << components.size() << endl;
+    cout << components.size() << '\n';
     for (auto vec : components) {
         cout << vec.size();
         for (auto v : vec) cout << " " << v;

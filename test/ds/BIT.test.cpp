@@ -2,6 +2,7 @@
 #include "ds/bit.hpp"
 using ll = long long;
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     BIT<ll> bit(n);

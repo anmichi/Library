@@ -31,5 +31,5 @@ int main() {
             chmax(ans, bit.sum(i, j));
         }
     }
-    cout << ans << endl;
+    cout << ans << '\n';
 }

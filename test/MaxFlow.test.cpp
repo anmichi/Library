@@ -2,6 +2,7 @@
 // https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_6_A&lang=ja
 #include "maxflow.hpp"
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int v, e;
     cin >> v >> e;
     Dinic<int> g(v);
@@ -10,5 +11,5 @@ int main() {
         cin >> a >> b >> c;
         g.add_edge(a, b, c);
     }
-    cout << g.max_flow(0, v - 1) << endl;
+    cout << g.max_flow(0, v - 1) << '\n';
 }

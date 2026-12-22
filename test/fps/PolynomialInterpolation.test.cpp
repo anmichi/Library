@@ -18,5 +18,5 @@ int main() {
     }
     vector<mint> ans = Interpolation(x, y);
     for (auto& x : ans) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

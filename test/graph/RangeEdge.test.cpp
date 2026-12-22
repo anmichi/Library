@@ -29,5 +29,5 @@ int main() {
         if (x == numeric_limits<ll>::max()) x = -1;
     }
     for (ll x : dp) cout << x << ' ';
-    cout << endl;
+    cout << '\n';
 }

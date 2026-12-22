@@ -3,6 +3,7 @@
 int op(int a, int b) { return (b == -1 ? a : b); }
 int e() { return -1; }
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     dual_segtree<int, op, e> seg(vector<int>(n, INT_MAX));
@@ -16,7 +17,7 @@ int main() {
         } else {
             int k;
             cin >> k;
-            cout << seg.get(k) << endl;
+            cout << seg.get(k) << '\n';
         }
     }
 }

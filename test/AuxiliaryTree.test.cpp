@@ -61,5 +61,5 @@ int main() {
         }
         aux_tree.clear(vs);
     }
-    for (int i = 0; i < n; i++) cout << ans[i] << endl;
+    for (int i = 0; i < n; i++) cout << ans[i] << '\n';
 }

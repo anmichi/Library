@@ -11,5 +11,5 @@ int main() {
     Binomial<mint> bin(n);
     auto f = stirling_second_fixedK(n, k, bin);
     for (auto x : f) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

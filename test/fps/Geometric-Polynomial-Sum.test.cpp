@@ -6,5 +6,5 @@ int main() {
     int r, d;
     long long n;
     cin >> r >> d >> n;
-    cout << sum_of_exponential_times_polynomial(modint<998244353>(r), d, n) << endl;
+    cout << sum_of_exponential_times_polynomial(modint<998244353>(r), d, n) << '\n';
 }

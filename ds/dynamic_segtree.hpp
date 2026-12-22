@@ -46,16 +46,13 @@ struct dynamic_segtree {
    private:
     void prod(Node* node, ll a, ll b, ll l, ll r, S& x) {
         if (!node) return;
-        a = max(a, l);
-        b = min(b, r);
-        if (a >= b) return;
-        if (a == l && b == r) {
+        if (a <= l && r <= b) {
             x = op(x, node->x);
             return;
         }
         ll m = (l + r) / 2;
-        prod(node->l, a, b, l, m, x);
-        prod(node->r, a, b, m, r, x);
+        if (a < m) prod(node->l, a, b, l, m, x);
+        if (m < b) prod(node->r, a, b, m, r, x);
     }
 
     S get(Node* node, ll k, ll l, ll r) {

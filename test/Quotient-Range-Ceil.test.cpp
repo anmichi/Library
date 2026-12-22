@@ -16,7 +16,7 @@ int main() {
         for (auto [rng, z] : qr) st.insert(z);
         assert(st == enum_ceil(i));
     }
-    cerr << "quotients ok" << endl;
+    cerr << "quotients ok" << '\n';
     for (int i = 1; i <= 10000; i++) {
         auto qr = quotient_range_ceil(i);
         for (int j = 0; j < (int)qr.size() - 1; j++) {
@@ -26,5 +26,5 @@ int main() {
         assert(qr[0].first.first == 1);
         assert(qr.back().first.second == numeric_limits<int>::max());
     }
-    cerr << "coverage ok" << endl;
+    cerr << "coverage ok" << '\n';
 }

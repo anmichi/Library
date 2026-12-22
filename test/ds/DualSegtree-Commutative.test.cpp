@@ -3,6 +3,7 @@
 long long op(long long a, long long b) { return a + b; }
 long long e() { return 0; }
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n, q;
     cin >> n >> q;
     dual_segtree<long long, op, e, true> seg(n);

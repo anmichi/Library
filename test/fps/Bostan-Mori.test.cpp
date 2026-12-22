@@ -22,5 +22,5 @@ int main() {
     }
     p = atcoder::convolution(p, q);
     p.resize(d);
-    cout << Bostan_Mori(p, q, k).val() << endl;
+    cout << Bostan_Mori(p, q, k).val() << '\n';
 }

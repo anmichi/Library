@@ -22,6 +22,6 @@ int main() {
     }
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < k; j++) { cout << ((a[i] & b[j]).count() & 1); }
-        cout << endl;
+        cout << '\n';
     }
 }

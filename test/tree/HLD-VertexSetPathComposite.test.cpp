@@ -24,12 +24,10 @@ int main() {
         g[v].push_back(u);
     }
     HLD hld(g);
-    atcoder::segtree<S, op_down, e> down(n);
-    atcoder::segtree<S, op_up, e> up(n);
-    for (int i = 0; i < n; i++) {
-        down.set(hld.in[i], a[i]);
-        up.set(hld.in[i], a[i]);
-    }
+    vector<S> b(n);
+    for (int i = 0; i < n; i++) b[hld.in[i]] = a[i];
+    atcoder::segtree<S, op_down, e> down(b);
+    atcoder::segtree<S, op_up, e> up(b);
     while (q--) {
         int type;
         cin >> type;
@@ -50,7 +48,7 @@ int main() {
                 else
                     res = op_up(up.prod(r, l), res);
             });
-            cout << (res.a * x + res.b) % mod << endl;
+            cout << (res.a * x + res.b) % mod << '\n';
         }
     }
 }

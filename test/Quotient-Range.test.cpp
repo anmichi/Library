@@ -11,8 +11,8 @@ int main() {
     for (int i = 0; i < qr.size() - 1; i++) {
         assert(qr[i].first.second + 1 == qr[i + 1].first.first);
     }
-    cout << qr.size() << endl;
+    cout << qr.size() << '\n';
     reverse(qr.begin(), qr.end());
     for (auto [rng, z] : qr) cout << z << " ";
-    cout << endl;
+    cout << '\n';
 }

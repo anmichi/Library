@@ -9,5 +9,5 @@ int main() {
     cin >> n >> k;
     Matrix<modint<998244353>> a(n);
     cin >> a;
-    cout << a.pow(k) << endl;
+    cout << a.pow(k) << '\n';
 }

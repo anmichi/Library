@@ -2,6 +2,7 @@
 // competitive-verifier: ERROR 1e-8
 #include "geometry.hpp"
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int q;
     cin >> q;
     while (q--) {

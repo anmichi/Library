@@ -2,6 +2,7 @@
 #include "fps/polynomial_product.hpp"
 using mint = atcoder::modint998244353;
 int main() {
+    cin.tie(nullptr)->sync_with_stdio(false);
     int n;
     cin >> n;
     vector<vector<mint>> f(n);
@@ -17,5 +18,5 @@ int main() {
     }
     auto g = PolyProd(f);
     for (mint x : g) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

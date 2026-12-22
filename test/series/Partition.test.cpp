@@ -8,5 +8,5 @@ int main() {
     int n;
     cin >> n;
     for (auto x : partition<mint>(n)) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

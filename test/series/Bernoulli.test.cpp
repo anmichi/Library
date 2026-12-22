@@ -9,5 +9,5 @@ int main() {
     cin >> n;
     Binomial<mint> bin(n + 1);
     for (auto x : bernoulli(n, bin)) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

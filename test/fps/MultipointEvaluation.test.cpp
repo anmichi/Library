@@ -19,5 +19,5 @@ int main() {
     }
     vector<mint> ans = MultiEval(c, p);
     for (auto& x : ans) cout << x.val() << " ";
-    cout << endl;
+    cout << '\n';
 }

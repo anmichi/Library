@@ -14,5 +14,5 @@ int main() {
     }
     DominatorTree dom(g, root);
     for (int i = 0; i < n; i++) cout << dom[i] << " ";
-    cout << endl;
+    cout << '\n';
 }

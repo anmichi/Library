@@ -25,7 +25,7 @@ int main() {
     });
     ll cost = 0;
     for (auto [w, i] : res) cost += w;
-    cout << cost << endl;
+    cout << cost << '\n';
     for (auto [w, i] : res) cout << i << " ";
-    cout << endl;
+    cout << '\n';
 }
